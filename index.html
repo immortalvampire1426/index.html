@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>asish bot for legal</title>
+    <link href="123.css" rel="stylesheet">
+    <link href="234.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4 abc">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-2xl">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-0 acb">asish bot for legal</h1>
+        <p class="text-center text-gray-600 mb-4">Upload your legal documents</p>
+        
+        <div class="mb-6">
+            <input type="file" id="fileInput" multiple accept=".pdf,.txt,.doc,.docx" 
+                   class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full 
+                   file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 
+                   hover:file:bg-blue-100">
+        </div>
+
+        <div id="fileList" class="mb-6">
+            <h2 class="text-lg font-semibold text-gray-700 mb-2">Uploaded Files:</h2>
+            <ul id="fileListUl" class="list-disc pl-5 text-gray-600"></ul>
+        </div>
+
+        <button id="analyzeBtn" 
+                class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 
+                disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
+            Analyze Documents
+        </button>
+
+        <div id="result" class="mt-6 hidden">
+            <h2 class="text-lg font-semibold text-gray-700 mb-2">Analysis Result:</h2>
+            <div id="resultText" class="bg-gray-50 p-4 rounded-lg text-gray-800"></div>
+        </div>
+        <styles>
+            <style>
+                body {
+                    font-family: 'Arial', sans-serif;
+                }
+                .abc {
+                    background-color: #9fc6ee;
+                }
+            </style>
+        </styles>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const fileListUl = document.getElementById('fileListUl');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const resultDiv = document.getElementById('result');
+        const resultText = document.getElementById('resultText');
+
+        fileInput.addEventListener('change', handleFileSelect);
+        analyzeBtn.addEventListener('click', analyzeDocuments);
+
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            fileListUl.innerHTML = '';
+            if (files.length > 0) {
+                analyzeBtn.disabled = false;
+                for (let i = 0; i < files.length; i++) {
+                    const li = document.createElement('li');
+                    li.textContent = files[i].name;
+                    fileListUl.appendChild(li);
+                }
+            } else {
+                analyzeBtn.disabled = true;
+            }
+        }
+
+        function analyzeDocuments() {
+            const files = fileInput.files;
+            if (files.length === 0) {
+                alert('Please upload at least one file.');
+                return;
+            }
+
+            // Simulate document analysis (since actual analysis requires backend)
+            let analysis = `Analysis of ${files.length} document${files.length > 1 ? 's' : ''}:\n\n`;
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                analysis += `Document: ${file.name}\n`;
+                analysis += `- File Type: ${file.type || 'Unknown'}\n`;
+                analysis += `- Size: ${(file.size / 1024).toFixed(2)} KB\n`;
+                analysis += `- Summary: This document appears to be a legal file. Key terms detected (simulated): Contract, Agreement, Clause.\n`;
+                analysis += `- Status: Valid (simulated analysis).\n\n`;
+            }
+            analysis += 'Note: This is a simulated analysis. For actual legal analysis, please consult a professional.';
+
+            resultText.textContent = analysis;
+            resultDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
